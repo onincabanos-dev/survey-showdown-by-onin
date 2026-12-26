@@ -1,15 +1,19 @@
-# Survey Showdown by Onin
+# SURVEY SHOWDOWN BY ONIN — V2
 
-Offline, host-controlled two-team survey game built with Kotlin and Jetpack Compose. Survey answers and point values are simulated and are not official survey results.
+Offline, host-controlled two-team survey game built with Kotlin and Jetpack Compose.
 
-## Build with GitHub Actions
-1. Open the repository's **Actions** tab.
-2. Select **Debug APK**.
-3. Run the workflow with **Run workflow**, or push a new commit.
-4. Download the `debug-apk` artifact after a successful run.
+## V2 updates
+- Filipino/Tagalog interface and survey questions.
+- Dark navy and gold color theme.
+- Existing gameplay flow and scoring state retained.
+- Uses the repository's existing GitHub Actions workflow.
 
-The workflow uses JDK 17 and Gradle 8.9. The Gradle wrapper scripts and wrapper JAR are not included; the GitHub Actions workflow installs Gradle 8.9 directly.
+## Build
+Open **Actions → Debug APK**. The existing workflow uses JDK 17 and Gradle 8.9 and uploads the `debug-apk` artifact.
 
-## Add questions
+## Question data
 Edit `bank` (one list per difficulty) and `fastBank` in `app/src/main/java/com/onin/survey/Game.kt`.
-Format: `Question|answer/accepted variation=points|...` with 5–8 answers, highest points first.
+Format: `Question|answer/accepted variation=points|...`. All survey results are simulated, not official survey data.
+
+## Testing status
+V2 source updates have been committed, but this version has not yet been compiled or tested. Run the existing Actions workflow and test the complete match flow before treating it as verified.
