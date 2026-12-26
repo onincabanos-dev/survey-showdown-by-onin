@@ -110,7 +110,7 @@ class Game {
         wrongPending = false; shown.add(i); correct++
         val a = question.answers[i]
         pot += a.pts
-        msg = "CORRECT: \${a.keys[0]} (+\${a.pts})"
+        msg = "CORRECT: ${a.keys[0]} (+${a.pts})"
         sound.play(if (i == 0) ToneGenerator.TONE_PROP_BEEP2 else ToneGenerator.TONE_PROP_ACK)
         when {
             screen == S.FACEOFF -> { face[turn] = i; nextFace() }
@@ -145,7 +145,7 @@ class Game {
     }
     private fun award(team: Int) {
         score[team] += pot * mult
-        msg = "\${names[team]} wins \${pot * mult} points"
+        msg = "${names[team]} wins ${pot * mult} points"
         screen = S.RESULT
         sound.play(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 600)
     }
