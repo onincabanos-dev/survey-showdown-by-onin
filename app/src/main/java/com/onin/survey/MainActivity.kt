@@ -38,10 +38,10 @@ class MainActivity : ComponentActivity() {
 @Composable fun Btn(t: String, on: () -> Unit) =
     Button(on, Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(t, fontSize = 18.sp) }
 
-@Composable fun Entry(key: Any, onISUMITE ANG SAGOT: (String) -> Unit) {
+@Composable fun Entry(key: Any, onSubmit: (String) -> Unit) {
     var text by remember(key) { mutableStateOf("") }
     OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), label = { Text("I-type ang sagot ng manlalaro") }, singleLine = true)
-    Btn("ISUMITE ANG SAGOT") { onISUMITE ANG SAGOT(text); text = "" }
+    Btn("ISUMITE ANG SAGOT") { onSubmit(text); text = "" }
 }
 
 @Composable fun Scores(g: Game) = Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) {
@@ -125,7 +125,7 @@ class MainActivity : ComponentActivity() {
                     Text("MANLALARO ${g.player + 1} · TANONG ${g.fmIndex + 1} / 5")
                     Title(q.text, Color.White); Text(g.msg, color = gold)
                     val pick = g.fmPick
-                    if (pick == null) Entry("${g.player}-${g.fmIndex}", g::fmISUMITE ANG SAGOT).also { TextButton({ g.fmISUMITE ANG SAGOT("-") }) { Text("LUMAKTAW") } }
+                    if (pick == null) Entry("${g.player}-${g.fmIndex}", g::fmSubmit).also { TextButton({ g.fmSubmit("-") }) { Text("LUMAKTAW") } }
                     else {
                         Title(if (pick >= 0) "TAMA! +${q.answers[pick].pts}" else "MALI")
                         Btn("SUSUNOD") { g.fmNext() }
