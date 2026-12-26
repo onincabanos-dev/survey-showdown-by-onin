@@ -15,25 +15,25 @@ private fun q(s: String) = s.split("|").let { p ->
 
 // Simulated survey data. Format: Question|answer/accepted variation=points (highest first)
 val bank = listOf(
- listOf("Name something you do right after waking up|check phone/check my phone=34|pee/use the toilet=22|brush teeth/brush my teeth=17|stretch=11|drink water=8|make the bed=5",
-        "Name a popular pet|dog/dogs=45|cat/cats=30|fish=10|bird/birds=7|hamster=5"),
- listOf("Name something you take to the beach|towel=31|sunscreen/sunblock=24|swimsuit=15|umbrella=12|food/snacks=9|sunglasses=6",
-        "Name a place where you must be quiet|library=48|church=19|hospital=13|movie theater/cinema=10|classroom=6"),
- listOf("Name a reason someone is late|traffic=38|overslept/woke up late=29|car trouble=12|lost keys=8|weather/rain=6|kids=4|forgot=2",
-        "Name something people lose often|keys=33|phone=24|wallet=17|remote/tv remote=11|socks/sock=7|glasses=4|pen=3"),
- listOf("Name something that has a lock|door=30|car=20|safe=16|phone=12|locker=9|bike/bicycle=6|diary=4|suitcase/luggage=2",
-        "Name a job that requires a uniform|police/police officer=32|nurse=21|soldier=15|firefighter=13|pilot=9|chef=6|guard/security guard=3"),
- listOf("Name something that gets better with age|wine=44|cheese=21|people=12|whiskey/whisky=9|friendship=7|furniture=3",
-        "Name something you can fold|paper=29|clothes/laundry=26|chair=14|umbrella=10|arms=8|map=6|towel=4")
+ listOf("Ano ang unang ginagawa ng marami pagkagising?|tumingin sa cellphone/check ng cellphone=34|umihi/mag-CR=22|magsipilyo=17|mag-unat/stretching=11|uminom ng tubig=8|ayusin ang higaan=5",
+        "Anong alagang hayop ang karaniwang inaalagaan sa bahay?|aso=45|pusa=30|isda=10|ibon=7|hamster=5"),
+ listOf("Ano ang dinadala kapag pupunta sa beach?|tuwalya=31|sunscreen/sunblock=24|swimsuit=15|payong=12|pagkain/snacks=9|salaming pang-araw=6",
+        "Saan kailangang tahimik ang mga tao?|librarya/aklatan=48|simbahan=19|ospital=13|sinehan/cinema=10|silid-aralan=6"),
+ listOf("Bakit nahuhuli ang isang tao?|trapiko/traffic=38|napasarap ang tulog=29|nasiraan ng sasakyan=12|nawala ang susi=8|masamang panahon/ulan=6|dahil sa mga anak=4|nakalimutan=2",
+        "Anong gamit ang madalas mawala?|susi=33|cellphone/phone=24|pitaka/wallet=17|remote=11|medyas=7|salamin=4|ballpen=3"),
+ listOf("Anong bagay ang may kandado?|pinto=30|kotse=20|vault/safe=16|cellphone=12|locker=9|bisikleta=6|talaarawan/diary=4|maleta=2",
+        "Anong trabaho ang nangangailangan ng uniporme?|pulis=32|nars=21|sundalo=15|bumbero=13|piloto=9|kusinero/chef=6|guwardiya/security guard=3"),
+ listOf("Anong bagay ang mas gumaganda habang tumatagal?|alak=44|keso=21|tao=12|whiskey=9|pagkakaibigan=7|muwebles=3",
+        "Anong bagay ang puwedeng tupiin?|papel=29|damit=26|upuan=14|payong=10|braso=8|mapa=6|tuwalya=4")
 )
 val fastBank = listOf(
- "Name a breakfast food|eggs/egg=36|cereal=22|bread/toast=18|pancakes=12|rice=8",
- "Name a color in a rainbow|red=35|blue=28|yellow=15|green=10|violet/purple=7|orange=4",
- "Name something cold|ice=42|ice cream=25|snow=18|water=8|fridge/refrigerator=5",
- "Name a fruit|apple=40|banana=26|mango=16|orange=9|grapes=6",
- "Name something in a classroom|chair=28|desk=25|board/blackboard/whiteboard=23|teacher=15|books/book=7",
- "Name an animal at the zoo|lion=39|elephant=24|monkey=18|giraffe=11|tiger=7",
- "Name a sport with a ball|basketball=41|soccer/football=29|volleyball=15|baseball=9|tennis=5"
+ "Anong pagkain ang karaniwang almusal?|itlog=36|cereal=22|tinapay/toast=18|pancake=12|kanin=8",
+ "Anong kulay ang makikita sa bahaghari?|pula=35|asul/blue=28|dilaw=15|berde=10|lila/violet=7|kahel/orange=4",
+ "Anong bagay ang malamig?|yelo=42|ice cream=25|niyebe/snow=18|tubig=8|refrigerator/ref=5",
+ "Magbigay ng isang prutas.|mansanas=40|saging=26|mangga=16|dalandan/orange=9|ubas=6",
+ "Anong bagay ang makikita sa silid-aralan?|upuan=28|mesa=25|pisara/whiteboard=23|guro/teacher=15|libro=7",
+ "Anong hayop ang makikita sa zoo?|leon=39|elepante=24|unggoy=18|dyirap=11|tigre=7",
+ "Anong isport ang gumagamit ng bola?|basketball=41|football/soccer=29|volleyball=15|baseball=9|tennis=5"
 )
 
 class Sound {
@@ -99,9 +99,9 @@ class Game {
         if (!playing() || wrongPending || text.isBlank()) return
         val i = question.find(text)
         when {
-            i in shown -> msg = "Already on the board. Try another."
+            i in shown -> msg = "Nasa board na ang sagot. Subukan ang iba."
             i >= 0 -> hit(i)
-            else -> { msg = "WRONG"; wrongPending = true; sound.play(ToneGenerator.TONE_PROP_NACK) }
+            else -> { msg = "MALI"; wrongPending = true; sound.play(ToneGenerator.TONE_PROP_NACK) }
         }
     }
     // Also used by the host override.
@@ -110,7 +110,7 @@ class Game {
         wrongPending = false; shown.add(i); correct++
         val a = question.answers[i]
         pot += a.pts
-        msg = "CORRECT: ${a.keys[0]} (+${a.pts})"
+        msg = "TAMA: ${a.keys[0]} (+${a.pts})"
         sound.play(if (i == 0) ToneGenerator.TONE_PROP_BEEP2 else ToneGenerator.TONE_PROP_ACK)
         when {
             screen == S.FACEOFF -> { face[turn] = i; nextFace() }
@@ -125,7 +125,7 @@ class Game {
             S.STEAL -> award(1 - turn)
             else -> {
                 strikes++; sound.play(ToneGenerator.TONE_SUP_ERROR, 400)
-                if (strikes == 3) { turn = 1 - turn; screen = S.STEAL; msg = "Steal chance!" }
+                if (strikes == 3) { turn = 1 - turn; screen = S.STEAL; msg = "May pagkakataong umagaw ng puntos!" }
             }
         }
     }
@@ -145,7 +145,7 @@ class Game {
     }
     private fun award(team: Int) {
         score[team] += pot * mult
-        msg = "${names[team]} wins ${pot * mult} points"
+        msg = "${names[team]} ang nakakuha ng ${pot * mult} puntos!"
         screen = S.RESULT
         sound.play(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 600)
     }
@@ -160,7 +160,7 @@ class Game {
     fun fmSubmit(text: String) {
         if (fmPick != null || text.isBlank()) return
         val i = fmQs[fmIndex].find(text)
-        if (player == 1 && i >= 0 && used[fmIndex] == i) { msg = "Already said. Try another."; return }
+        if (player == 1 && i >= 0 && used[fmIndex] == i) { msg = "Nasabi na ito. Magbigay ng ibang sagot."; return }
         fmPick = i; msg = ""
         sound.play(if (i >= 0) ToneGenerator.TONE_PROP_ACK else ToneGenerator.TONE_PROP_NACK)
     }
