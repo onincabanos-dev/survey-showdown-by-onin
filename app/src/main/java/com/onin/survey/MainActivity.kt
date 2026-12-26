@@ -46,7 +46,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable fun Scores(g: Game) = Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) {
     for (t in 0..1) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(g.names[t], color = teamColors[g.colors[t]]); Title("\${g.score[t]}", teamColors[g.colors[t]])
+        Text(g.names[t], color = teamColors[g.colors[t]]); Title("${g.score[t]}", teamColors[g.colors[t]])
     }
 }
 
@@ -54,8 +54,8 @@ class MainActivity : ComponentActivity() {
     Card(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(14.dp).fillMaxWidth(), Arrangement.SpaceBetween) {
             val open = all || i in g.shown
-            Text("\${i + 1}. " + if (open) a.keys[0].uppercase() else "• • • • •", fontSize = 18.sp)
-            Text(if (open) "\${a.pts}" else "", color = gold, fontSize = 18.sp)
+            Text("${i + 1}. " + if (open) a.keys[0].uppercase() else "• • • • •", fontSize = 18.sp)
+            Text(if (open) "${a.pts}" else "", color = gold, fontSize = 18.sp)
         }
     }
 }
@@ -85,20 +85,20 @@ class MainActivity : ComponentActivity() {
                 S.SETTINGS -> { Title("Settings"); SoundControls(g.sound); Btn("Back") { g.screen = S.MENU } }
                 S.SETUP -> { Title("Team Setup")
                     for (t in 0..1) {
-                        OutlinedTextField(g.names[t], { g.names[t] = it.take(18) }, label = { Text("Team \${t + 1} name") }, singleLine = true)
+                        OutlinedTextField(g.names[t], { g.names[t] = it.take(18) }, label = { Text("Team ${t + 1} name") }, singleLine = true)
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             teamColors.forEachIndexed { i, c -> Box(Modifier.size(44.dp).background(c)
                                 .border(if (g.colors[t] == i) 4.dp else 0.dp, if (g.colors[t] == i) Color.White else c)
                                 .clickable { g.colors[t] = i }) }
                         }
                     }
-                    Btn("Start Match") { for (t in 0..1) if (g.names[t].isBlank()) g.names[t] = "Team \${t + 1}"; g.start() }
+                    Btn("Start Match") { for (t in 0..1) if (g.names[t].isBlank()) g.names[t] = "Team ${t + 1}"; g.start() }
                     Btn("Back") { g.screen = S.MENU } }
-                S.INTRO -> { Spacer(Modifier.height(100.dp)); Title("ROUND \${g.round + 1}")
-                    Title(listOf("EASY", "NORMAL", "MEDIUM", "HARD", "VERY HARD")[g.round] + "  x\${g.mult}", Color.White)
+                S.INTRO -> { Spacer(Modifier.height(100.dp)); Title("ROUND ${g.round + 1}")
+                    Title(listOf("EASY", "NORMAL", "MEDIUM", "HARD", "VERY HARD")[g.round] + "  x${g.mult}", Color.White)
                     Btn("Face-Off") { g.screen = S.FACEOFF } }
                 S.FACEOFF, S.BOARD, S.STEAL -> {
-                    Scores(g); Text("Round \${g.round + 1} · Bank \${g.pot} · x\${g.mult}")
+                    Scores(g); Text("Round ${g.round + 1} · Bank ${g.pot} · x${g.mult}")
                     Title(g.question.text, Color.White)
                     Title((if (s == S.FACEOFF) "Face-off: " else if (s == S.STEAL) "STEAL: " else "") + g.names[g.turn], teamColors[g.colors[g.turn]])
                     if (s == S.FACEOFF && g.shown.isEmpty()) TextButton({ g.turn = 1 - g.turn }) { Text("Switch who answers first") }
@@ -109,37 +109,37 @@ class MainActivity : ComponentActivity() {
                         Text("Host override, accept as:")
                         g.question.answers.forEachIndexed { i, a -> if (i !in g.shown) OutlinedButton({ g.hit(i) }) { Text(a.keys[0]) } }
                     } else {
-                        Entry("\${g.round}-\${g.turn}", g::submit)
+                        Entry("${g.round}-${g.turn}", g::submit)
                         TextButton({ g.miss() }) { Text("No answer (counts as wrong)") }
                         Board(g)
                     }
                 }
-                S.PLAYPASS -> { Title("\${g.names[g.turn]} wins the face-off", teamColors[g.colors[g.turn]])
+                S.PLAYPASS -> { Title("${g.names[g.turn]} wins the face-off", teamColors[g.colors[g.turn]])
                     Board(g); Btn("Play") { g.choose(true) }; Btn("Pass") { g.choose(false) } }
                 S.RESULT -> { Title(g.msg); Board(g, true); Title("Leaderboard"); Scores(g)
                     Btn(if (g.round < 4) "Next Round" else "Fast Money") { g.next() } }
                 S.FM_PASS -> { Title("FAST MONEY"); Title(g.names[g.fmTeam], teamColors[g.colors[g.fmTeam]])
-                    Text("Player \${g.player + 1} only. The other player must be out of sight and earshot.")
-                    Btn("Player \${g.player + 1} ready") { g.screen = S.FM } }
+                    Text("Player ${g.player + 1} only. The other player must be out of sight and earshot.")
+                    Btn("Player ${g.player + 1} ready") { g.screen = S.FM } }
                 S.FM -> { val q = g.fmQs[g.fmIndex]
-                    Text("Player \${g.player + 1} · Question \${g.fmIndex + 1} of 5")
+                    Text("Player ${g.player + 1} · Question ${g.fmIndex + 1} of 5")
                     Title(q.text, Color.White); Text(g.msg, color = gold)
                     val pick = g.fmPick
-                    if (pick == null) Entry("\${g.player}-\${g.fmIndex}", g::fmSubmit).also { TextButton({ g.fmSubmit("-") }) { Text("Skip") } }
+                    if (pick == null) Entry("${g.player}-${g.fmIndex}", g::fmSubmit).also { TextButton({ g.fmSubmit("-") }) { Text("Skip") } }
                     else {
-                        Title(if (pick >= 0) "CORRECT +\${q.answers[pick].pts}" else "WRONG")
+                        Title(if (pick >= 0) "CORRECT +${q.answers[pick].pts}" else "WRONG")
                         Btn("Next") { g.fmNext() }
                         if (pick < 0) { Text("Host override:")
                             q.answers.forEachIndexed { i, a -> OutlinedButton({ g.fmOverride(i) }) { Text(a.keys[0]) } }
                         }
                     } }
                 S.FM_RESULT -> { val total = g.fmScore.sum()
-                    Title("Player 1: \${g.fmScore[0]}"); Title("Player 2: \${g.fmScore[1]}"); Title("Combined: $total / 200")
+                    Title("Player 1: ${g.fmScore[0]}"); Title("Player 2: ${g.fmScore[1]}"); Title("Combined: $total / 200")
                     Title(if (total >= 200) "TARGET REACHED!" else "Just short!", Color.White)
                     Btn("Final Results") { g.screen = S.FINAL } }
                 S.FINAL -> { val a = g.score[0]; val b = g.score[1]
-                    Title(if (a == b) "IT'S A TIE" else "\${g.names[if (a > b) 0 else 1]} WINS"); Scores(g)
-                    Text("Correct: \${g.correct}\nWrong: \${g.wrong}\nFast Money: \${g.fmScore.sum()}\nTotal points earned: \${a + b + g.fmScore.sum()}", fontSize = 20.sp)
+                    Title(if (a == b) "IT'S A TIE" else "${g.names[if (a > b) 0 else 1]} WINS"); Scores(g)
+                    Text("Correct: ${g.correct}\nWrong: ${g.wrong}\nFast Money: ${g.fmScore.sum()}\nTotal points earned: ${a + b + g.fmScore.sum()}", fontSize = 20.sp)
                     Btn("Play Again") { g.start() }; Btn("Main Menu") { g.screen = S.MENU } }
             }
         }
